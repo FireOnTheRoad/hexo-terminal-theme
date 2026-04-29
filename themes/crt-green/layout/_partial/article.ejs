@@ -1,0 +1,63 @@
+<article class="article article-<%= page.layout %>">
+  <div class="article-header">
+    <div class="article-border-top"></div>
+    <% if (index) { %>
+    <h2 class="article-title">
+      <a href="<%- url_for(post.link || post.path) %>">
+        <span class="prompt-symbol">&gt;</span> <%= post.title %>
+      </a>
+    </h2>
+    <% } else { %>
+    <h1 class="article-title">
+      <span class="prompt-symbol">&gt;</span> <%= post.title %>
+    </h1>
+    <% } %>
+    <div class="article-meta">
+      <span class="article-date">
+        <span class="meta-label">CREATED:</span>
+        <time datetime="<%= post.date.toISOString() %>" itemprop="datePublished">
+          <%= date(post.date, 'YYYY-MM-DD HH:mm') %>
+        </time>
+      </span>
+      <% if (post.updated && post.updated.format() !== post.date.format()) { %>
+      <span class="article-updated">
+        <span class="meta-label">MODIFIED:</span>
+        <time datetime="<%= post.updated.toISOString() %>" itemprop="dateModified">
+          <%= date(post.updated, 'YYYY-MM-DD HH:mm') %>
+        </time>
+      </span>
+      <% } %>
+      <% if (post.categories && post.categories.length) { %>
+      <span class="article-category">
+        <span class="meta-label">DIR:</span>
+        <% post.categories.forEach(function(category, i) { %>
+        <a href="<%- url_for(category.path) %>"><%= category.name %></a><%= i < post.categories.length - 1 ? ' > ' : '' %>
+        <% }) %>
+      </span>
+      <% } %>
+      <% if (post.tags && post.tags.length) { %>
+      <span class="article-tags">
+        <span class="meta-label">TAGS:</span>
+        <% post.tags.forEach(function(tag, i) { %>
+        <a href="<%- url_for(tag.path) %>">[<%= tag.name %>]</a>
+        <% }) %>
+      </span>
+      <% } %>
+    </div>
+  </div>
+  <div class="article-entry" itemprop="articleBody">
+    <% if (index && post.excerpt) { %>
+    <%- post.excerpt %>
+    <% } else { %>
+    <%- post.content %>
+    <% } %>
+  </div>
+  <% if (index && post.excerpt) { %>
+  <div class="article-more-link">
+    <a href="<%- url_for(post.link || post.path) %>">
+      <span class="prompt-symbol">&gt;</span> READ_MORE <span class="cursor-blink">_</span>
+    </a>
+  </div>
+  <% } %>
+  <div class="article-border-bottom"></div>
+</article>

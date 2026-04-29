@@ -1,0 +1,27 @@
+menu:
+  home: "HOME"
+  archives: "ARCHIVES"
+  about: "ABOUT"
+  categories: "DIR"
+  tags: "TAGS"
+  search: "SEARCH"
+
+footer:
+  powered: "POWERED BY %s"
+  theme: "THEME: %s"
+
+pagination:
+  prev: "< PREV"
+  next: "NEXT >"
+
+sidebar:
+  recent_posts: "RECENT_FILES"
+  categories: "DIRECTORIES"
+  tags: "TAGS"
+  archives: "FILE_LIST"
+
+article:
+  posted: "CREATED"
+  updated: "MODIFIED"
+  read_more: "EXEC_"
+  comments: "COMMENTS"

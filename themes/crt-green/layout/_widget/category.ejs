@@ -1,0 +1,17 @@
+<div class="widget-wrap">
+  <h3 class="widget-title">
+    <span class="prompt-symbol">&gt;</span> <%- __('sidebar.categories') %>
+  </h3>
+  <div class="widget">
+    <ul class="category-list">
+      <% site.categories.each(function(category) { %>
+      <li>
+        <a href="<%- url_for(category.path) %>">
+          <span class="dir-icon">[D]</span> <%= category.name %>
+        </a>
+        <span class="category-count">(<%= category.length %>)</span>
+      </li>
+      <% }) %>
+    </ul>
+  </div>
+</div>

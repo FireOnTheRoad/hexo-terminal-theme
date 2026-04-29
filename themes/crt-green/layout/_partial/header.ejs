@@ -1,0 +1,17 @@
+<header id="header">
+  <div id="header-inner">
+    <div id="header-left">
+      <span class="prompt-path">C:\BLOG</span><span class="prompt-symbol">&gt;</span>
+      <a id="site-title" href="<%- url_for() %>"><%= config.title %></a>
+      <span id="site-subtitle"><%= config.subtitle || theme.subtitle || '' %></span>
+    </div>
+    <nav id="main-nav">
+      <% var menu = theme.menu || {}; %>
+      <% Object.keys(menu).forEach(function(name) { %>
+      <a class="main-nav-link" href="<%- url_for(menu[name]) %>">
+        [<%= name.toUpperCase() %>]
+      </a>
+      <% }) %>
+    </nav>
+  </div>
+</header>

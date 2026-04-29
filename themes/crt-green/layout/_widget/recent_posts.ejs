@@ -1,0 +1,17 @@
+<div class="widget-wrap">
+  <h3 class="widget-title">
+    <span class="prompt-symbol">&gt;</span> <%- __('sidebar.recent_posts') %>
+  </h3>
+  <div class="widget">
+    <ul class="recent-post-list">
+      <% site.posts.sort('date', -1).limit(5).each(function(post) { %>
+      <li>
+        <a href="<%- url_for(post.path) %>">
+          <span class="file-icon">[F]</span> <%= post.title %>
+        </a>
+        <span class="file-date"><%= date(post.date, 'YY-MM-DD') %></span>
+      </li>
+      <% }) %>
+    </ul>
+  </div>
+</div>

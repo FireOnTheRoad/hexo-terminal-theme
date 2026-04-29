@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="<%= config.language || 'en' %>">
+<head>
+  <%- partial('_partial/head') %>
+</head>
+<body>
+  <div id="crt-overlay"></div>
+  <div id="container">
+    <%- partial('_partial/header') %>
+    <div id="wrap">
+      <div class="outer">
+        <section id="main"><%- body %></section>
+        <%- partial('_partial/sidebar') %>
+      </div>
+    </div>
+    <%- partial('_partial/footer') %>
+  </div>
+  <%- partial('_partial/after-footer') %>
+</body>
+</html>

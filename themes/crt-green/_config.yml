@@ -1,0 +1,38 @@
+# CRT Green Theme Configuration
+
+# Site header
+subtitle: "SYSTEM READY_"
+
+# Menu
+menu:
+  Home: /
+  Archives: /archives
+  About: /about
+
+# Sidebar
+sidebar: right
+
+# Widgets (order matters)
+widgets:
+- recent_posts
+- category
+- tag
+- archive
+
+# CRT Effects
+crt:
+  scanlines: true
+  glow: true
+  flicker: true
+  typing_effect: true
+  boot_animation: true
+
+# Social links
+social:
+  github: ""
+
+# Footer
+footer_text: 'C:\> TERMINAL v1.0'
+
+# Favicon
+favicon: /favicon.png

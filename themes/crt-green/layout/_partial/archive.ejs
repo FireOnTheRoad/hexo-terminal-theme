@@ -1,0 +1,44 @@
+<% if (archive) { %>
+<div class="archive-header">
+  <span class="prompt-symbol">&gt;</span>
+  <span class="archive-title-text">
+    <% if (is_month()) { %>
+      ARCHIVE: <%= page.year %>/<%= ('0' + page.month).slice(-2) %>
+    <% } else if (is_year()) { %>
+      ARCHIVE: <%= page.year %>
+    <% } else { %>
+      DIR /S /B
+    <% } %>
+  </span>
+  <span class="archive-count">[<%= archive.length %> file(s)]</span>
+</div>
+<% var last_year = 0; %>
+<% page.posts.each(function(post) { %>
+<% var year = post.date.year(); %>
+<% if (last_year !== year) { %>
+<% if (last_year !== 0) { %>
+</div>
+<% } %>
+<div class="archive-year-group">
+  <div class="archive-year">
+    <span class="prompt-symbol">&gt;</span> <%= year %>/
+  </div>
+<% last_year = year; %>
+<% } %>
+  <div class="archive-item">
+    <time class="archive-date" datetime="<%= post.date.toISOString() %>">
+      <%= date(post.date, 'MM-DD') %>
+    </time>
+    <span class="archive-size"><%= ('0000' + Math.floor(Math.random() * 9999)).slice(-4) %></span>
+    <a class="archive-link" href="<%- url_for(post.path) %>">
+      <%= post.title %>
+    </a>
+  </div>
+<% }) %>
+<% if (last_year !== 0) { %>
+</div>
+<% } %>
+<% } %>
+<% if (page.total > 1) { %>
+<%- partial('pagination') %>
+<% } %>

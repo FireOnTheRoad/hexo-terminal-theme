@@ -1,0 +1,22 @@
+<footer id="footer">
+  <div class="outer">
+    <div id="footer-info" class="inner">
+      <div class="footer-line">
+        <span class="prompt-symbol">C:\&gt;</span> <%= theme.footer_text || 'TERMINAL v1.0' %>
+      </div>
+      <div class="footer-line">
+        &copy; <%= date(new Date(), 'YYYY') %> <%= config.author || config.title %>
+        <% if (theme.social && theme.social.github) { %>
+        | <a href="<%= theme.social.github %>" target="_blank" rel="noopener">GitHub</a>
+        <% } %>
+      </div>
+      <div class="footer-line">
+        Powered by <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a>
+        | Theme: <a href="https://github.com/FireOnTheRoad/hexo-terminal-theme" target="_blank" rel="noopener">CRT-Green</a>
+      </div>
+      <div class="footer-line system-status">
+        SYSTEM: ONLINE | MEM: 640K | <span class="cursor-blink">_</span>
+      </div>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,14 @@
+<% if (theme.sidebar !== false) { %>
+<aside id="sidebar">
+  <div class="sidebar-inner">
+    <div class="sidebar-title">
+      <span class="prompt-symbol">&gt;</span> SYSTEM_INFO
+    </div>
+    <% if (theme.widgets) { %>
+    <% for (var i = 0; i < theme.widgets.length; i++) { %>
+    <%- partial('_widget/' + theme.widgets[i]) %>
+    <% } %>
+    <% } %>
+  </div>
+</aside>
+<% } %>

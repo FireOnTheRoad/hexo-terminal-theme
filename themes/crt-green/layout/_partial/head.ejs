@@ -1,0 +1,8 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title><% if (page.title) { %><%= page.title %> - <% } %><%= config.title %></title>
+<% if (config.description) { %><meta name="description" content="<%= config.description %>"><% } %>
+<%- open_graph({twitter_id: theme.twitter, google_plus: theme.google_plus, fb_admins: theme.fb_admins, fb_app_id: theme.fb_app_id}) %>
+<link rel="icon" href="<%- url_for(theme.favicon || '/favicon.png') %>">
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<%- css('css/style') %>

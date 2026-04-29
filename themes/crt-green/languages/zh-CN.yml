@@ -1,0 +1,27 @@
+menu:
+  home: "首页"
+  archives: "归档"
+  about: "关于"
+  categories: "目录"
+  tags: "标签"
+  search: "搜索"
+
+footer:
+  powered: "由 %s 驱动"
+  theme: "主题: %s"
+
+pagination:
+  prev: "< 上一页"
+  next: "下一页 >"
+
+sidebar:
+  recent_posts: "最近文件"
+  categories: "目录列表"
+  tags: "标签列表"
+  archives: "文件列表"
+
+article:
+  posted: "创建于"
+  updated: "修改于"
+  read_more: "执行_"
+  comments: "评论"

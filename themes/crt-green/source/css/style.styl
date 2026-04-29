@@ -1,0 +1,820 @@
+// ============================================
+// CRT Green Phosphor Terminal Theme
+// Retro DOS / Transistor Display Style
+// ============================================
+
+// --- Variables ---
+color-bg            = #0a0a0a
+color-bg-dark       = #050505
+color-green         = #33ff00
+color-green-bright  = #66ff33
+color-green-dim     = #1a8c00
+color-green-dark    = #0d4d00
+color-green-glow    = rgba(51, 255, 0, 0.15)
+color-green-text    = #33ff00
+color-border        = #1a8c00
+color-border-dim    = #0d4d00
+color-highlight-bg  = rgba(51, 255, 0, 0.08)
+color-selection     = rgba(51, 255, 0, 0.25)
+
+font-mono           = 'VT323', 'IBM Plex Mono', 'Courier New', monospace
+font-body-size      = 18px
+font-line-height    = 1.6
+max-width           = 960px
+sidebar-width       = 240px
+gutter              = 20px
+radius              = 0
+
+breakpoint-mobile   = 479px
+breakpoint-tablet   = 767px
+
+// --- Reset & Base ---
+*
+  box-sizing border-box
+  margin 0
+  padding 0
+
+html
+  font-size font-body-size
+  -webkit-text-size-adjust 100%
+
+body
+  background color-bg
+  color color-green-text
+  font-family font-mono
+  line-height font-line-height
+  overflow-x hidden
+  min-height 100vh
+
+  &::after
+    content ''
+    position fixed
+    top 0
+    left 0
+    right 0
+    bottom 0
+    pointer-events none
+    z-index 9999
+
+::selection
+  background color-selection
+  color color-green-bright
+
+::-webkit-scrollbar
+  width 8px
+::-webkit-scrollbar-track
+  background color-bg-dark
+::-webkit-scrollbar-thumb
+  background color-green-dark
+  border 1px solid color-border-dim
+::-webkit-scrollbar-thumb:hover
+  background color-green-dim
+
+// --- CRT Effects ---
+#crt-overlay
+  position fixed
+  top 0
+  left 0
+  right 0
+  bottom 0
+  pointer-events none
+  z-index 9998
+  // Scanlines
+  background repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.15) 0px,
+    rgba(0, 0, 0, 0.15) 1px,
+    transparent 1px,
+    transparent 3px
+  )
+
+// CRT screen curvature (subtle)
+#container
+  max-width 100vw
+  min-height 100vh
+  position relative
+
+// --- Cursor Blink ---
+@keyframes blink
+  0%, 49%
+    opacity 1
+  50%, 100%
+    opacity 0
+
+.cursor-blink
+  animation blink 1s step-end infinite
+
+// --- Glow Effect ---
+.prompt-symbol
+  color color-green-bright
+  text-shadow 0 0 8px color-green-glow, 0 0 15px rgba(51, 255, 0, 0.1)
+  font-weight bold
+
+.prompt-path
+  color color-green-dim
+
+// --- Layout ---
+#wrap
+  max-width max-width
+  margin 0 auto
+  padding 0 gutter
+
+.outer
+  display flex
+  gap gutter
+  min-height calc(100vh - 200px)
+
+#main
+  flex 1
+  min-width 0
+
+// --- Header ---
+#header
+  background color-bg-dark
+  border-bottom 1px solid color-border
+  margin-bottom 20px
+  position relative
+
+  &::after
+    content ''
+    position absolute
+    bottom -1px
+    left 0
+    right 0
+    height 1px
+    background color-green
+    box-shadow 0 0 8px rgba(51, 255, 0, 0.4)
+
+#header-inner
+  max-width max-width
+  margin 0 auto
+  padding 8px gutter
+  display flex
+  align-items center
+  gap 10px
+
+#header-left
+  display flex
+  align-items baseline
+  gap 6px
+  white-space nowrap
+  flex-shrink 0
+
+#site-title
+  font-size 20px
+  font-weight normal
+  color color-green-bright
+  text-decoration none
+  text-shadow 0 0 8px rgba(51, 255, 0, 0.3)
+  letter-spacing 1px
+
+  &:hover
+    color #fff
+    text-shadow 0 0 10px color-green, 0 0 30px color-green
+
+#site-subtitle
+  font-size 14px
+  color color-green-dim
+  margin-left 4px
+
+  &:empty
+    display none
+
+#main-nav
+  display flex
+  align-items center
+  gap 2px
+  margin-left auto
+  flex-wrap nowrap
+
+.main-nav-link
+  color color-green
+  text-decoration none
+  padding 3px 8px
+  border 1px solid transparent
+  font-size 15px
+  letter-spacing 1px
+  transition all 0.15s
+  white-space nowrap
+
+  &:hover
+    border-color color-green
+    background color-highlight-bg
+    color color-green-bright
+    text-shadow 0 0 8px rgba(51, 255, 0, 0.4)
+
+  &.active
+    border-color color-green
+    background rgba(51, 255, 0, 0.12)
+    color color-green-bright
+
+// --- Article ---
+.article
+  margin-bottom 30px
+  position relative
+
+.article-border-top
+.article-border-bottom
+  height 1px
+  background linear-gradient(90deg, color-border-dim, color-border, color-border-dim)
+  margin 10px 0
+
+.article-border-top
+  margin-bottom 15px
+
+.article-border-bottom
+  margin-top 15px
+
+.article-title
+  font-size 24px
+  font-weight normal
+  margin 0 0 10px 0
+  letter-spacing 1px
+
+  a
+    color color-green
+    text-decoration none
+
+    &:hover
+      color color-green-bright
+      text-shadow 0 0 8px rgba(51, 255, 0, 0.4)
+
+.article-meta
+  font-size 14px
+  color color-green-dim
+  display flex
+  flex-wrap wrap
+  gap 15px
+  margin-bottom 15px
+
+.meta-label
+  color color-green-dark
+  margin-right 4px
+
+.article-category a
+.article-tags a
+  color color-green-dim
+  text-decoration none
+
+  &:hover
+    color color-green
+    text-shadow 0 0 5px rgba(51, 255, 0, 0.3)
+
+.article-entry
+  font-size 17px
+  line-height 1.7
+  margin-bottom 10px
+
+  h1, h2, h3, h4, h5, h6
+    color color-green-bright
+    font-weight normal
+    margin 25px 0 12px 0
+    text-shadow 0 0 5px rgba(51, 255, 0, 0.15)
+
+  h1
+    font-size 24px
+    border-bottom 1px solid color-border-dim
+    padding-bottom 8px
+
+  h2
+    font-size 21px
+    border-bottom 1px dashed color-border-dim
+    padding-bottom 5px
+
+  h3
+    font-size 19px
+
+  h4, h5, h6
+    font-size 17px
+    color color-green
+
+  p
+    margin 10px 0
+
+  a
+    color color-green
+    text-decoration none
+    border-bottom 1px solid color-green-dark
+
+    &:hover
+      color color-green-bright
+      border-bottom-color color-green
+      text-shadow 0 0 8px rgba(51, 255, 0, 0.3)
+
+  img
+    max-width 100%
+    border 1px solid color-border-dim
+    padding 4px
+    filter grayscale(40%) contrast(1.1) brightness(0.9)
+
+    &:hover
+      filter grayscale(0%) contrast(1) brightness(1)
+
+  blockquote
+    border-left 3px solid color-green-dark
+    background rgba(51, 255, 0, 0.03)
+    padding 10px 15px
+    margin 15px 0
+    color color-green-dim
+    font-style normal
+
+    p
+      margin 5px 0
+
+  code
+    font-family font-mono
+    background rgba(51, 255, 0, 0.08)
+    color color-green-bright
+    padding 1px 5px
+    border 1px solid color-border-dim
+    font-size 16px
+
+  pre
+    background color-bg-dark
+    border 1px solid color-border-dim
+    padding 15px
+    overflow-x auto
+    margin 15px 0
+    position relative
+
+    &::before
+      content 'C:\> TYPE'
+      display block
+      font-size 12px
+      color color-green-dark
+      margin-bottom 8px
+
+    code
+      background none
+      border none
+      padding 0
+      font-size 15px
+
+  table
+    width 100%
+    border-collapse collapse
+    margin 15px 0
+
+    th
+      background rgba(51, 255, 0, 0.08)
+      border 1px solid color-border-dim
+      padding 8px 12px
+      text-align left
+      color color-green-bright
+      font-weight normal
+
+    td
+      border 1px solid color-border-dim
+      padding 8px 12px
+
+  ul, ol
+    padding-left 25px
+    margin 10px 0
+
+  li
+    margin 5px 0
+
+  ul li::marker
+    color color-green-dark
+
+  ol li::marker
+    color color-green-dark
+
+  hr
+    border none
+    border-top 1px dashed color-border-dim
+    margin 20px 0
+
+  strong
+  b
+    color color-green-bright
+    text-shadow 0 0 5px rgba(51, 255, 0, 0.2)
+
+  em
+  i
+    color color-green-dim
+
+.article-more-link
+  margin-top 10px
+
+  a
+    color color-green
+    text-decoration none
+    font-size 16px
+    padding 5px 10px
+    border 1px solid color-border-dim
+    display inline-block
+
+    &:hover
+      border-color color-green
+      background color-highlight-bg
+      color color-green-bright
+      text-shadow 0 0 8px rgba(51, 255, 0, 0.3)
+
+// --- Post Navigation ---
+.post-nav
+  display flex
+  justify-content space-between
+  padding 15px 0
+  border-top 1px solid color-border-dim
+  margin-top 20px
+  font-size 15px
+  gap 20px
+
+  a
+    color color-green-dim
+    text-decoration none
+    max-width 50%
+
+    &:hover
+      color color-green
+      text-shadow 0 0 5px rgba(51, 255, 0, 0.3)
+
+// --- Archive ---
+.archive-header
+.category-header
+.tag-header
+  font-size 20px
+  margin-bottom 20px
+  padding-bottom 10px
+  border-bottom 1px solid color-border-dim
+
+.archive-count
+  color color-green-dim
+  font-size 14px
+  margin-left 10px
+
+.archive-year-group
+  margin-bottom 25px
+
+.archive-year
+  font-size 18px
+  color color-green-bright
+  margin-bottom 8px
+  padding-bottom 5px
+  border-bottom 1px dashed color-border-dim
+
+.archive-item
+  display flex
+  align-items center
+  gap 12px
+  padding 4px 0
+  font-size 16px
+
+.archive-date
+  color color-green-dim
+  min-width 55px
+  font-size 14px
+
+.archive-size
+  color color-green-dark
+  font-size 13px
+  min-width 40px
+
+.archive-link
+  color color-green
+  text-decoration none
+
+  &:hover
+    color color-green-bright
+    text-shadow 0 0 5px rgba(51, 255, 0, 0.3)
+
+// --- Pagination ---
+#page-nav
+  display flex
+  align-items center
+  gap 8px
+  padding 15px 0
+  flex-wrap wrap
+  font-size 15px
+
+.page-nav-prompt
+  color color-green-dim
+  margin-right 5px
+
+.page-nav-item
+  color color-green
+  text-decoration none
+  padding 3px 8px
+  border 1px solid color-border-dim
+
+  &:hover
+    border-color color-green
+    background color-highlight-bg
+    color color-green-bright
+
+  &.active
+    border-color color-green
+    background rgba(51, 255, 0, 0.12)
+    color color-green-bright
+
+  &.disabled
+    color color-green-dark
+    border-color color-border-dim
+    pointer-events none
+
+// --- Sidebar ---
+#sidebar
+  width sidebar-width
+  flex-shrink 0
+  font-size 15px
+
+.sidebar-inner
+  position sticky
+  top 20px
+
+.sidebar-title
+  font-size 17px
+  color color-green
+  margin-bottom 15px
+  padding-bottom 8px
+  border-bottom 1px solid color-border
+
+.widget-wrap
+  margin-bottom 20px
+
+.widget-title
+  font-size 15px
+  font-weight normal
+  color color-green-dim
+  margin-bottom 8px
+  padding-bottom 5px
+  border-bottom 1px dashed color-border-dim
+
+.widget
+  ul
+    list-style none
+    padding 0
+
+  li
+    padding 3px 0
+    font-size 14px
+
+  a
+    color color-green
+    text-decoration none
+
+    &:hover
+      color color-green-bright
+      text-shadow 0 0 5px rgba(51, 255, 0, 0.3)
+
+.file-icon
+.dir-icon
+  color color-green-dark
+  margin-right 5px
+
+.file-date
+  color color-green-dark
+  font-size 12px
+  float right
+
+.category-count
+.archive-count
+  color color-green-dark
+  font-size 12px
+  margin-left 5px
+
+.tagcloud
+  a
+    color color-green-dim
+    text-decoration none
+    display inline-block
+    margin 2px 3px
+
+    &:hover
+      color color-green-bright
+      text-shadow 0 0 5px rgba(51, 255, 0, 0.3)
+
+// --- Footer ---
+#footer
+  background color-bg-dark
+  border-top 2px solid color-border
+  padding 20px 0
+  margin-top 30px
+  position relative
+
+  &::before
+    content ''
+    position absolute
+    top -2px
+    left 0
+    right 0
+    height 2px
+    background color-green
+    box-shadow 0 0 10px color-green, 0 0 20px rgba(51, 255, 0, 0.3)
+
+#footer-info
+  max-width max-width
+  margin 0 auto
+  padding 0 gutter
+
+.footer-line
+  margin 3px 0
+  font-size 14px
+  color color-green-dim
+
+  a
+    color color-green
+    text-decoration none
+    border-bottom 1px solid color-green-dark
+
+    &:hover
+      color color-green-bright
+      text-shadow 0 0 5px rgba(51, 255, 0, 0.3)
+
+.system-status
+  color color-green-dark
+  font-size 13px
+  margin-top 8px
+  padding-top 8px
+  border-top 1px dashed color-border-dim
+
+// --- Code Highlight (Hexo marked) ---
+.highlight
+  background color-bg-dark
+  border 1px solid color-border-dim
+  padding 15px
+  overflow-x auto
+  margin 15px 0
+  font-size 15px
+  line-height 1.5
+  position relative
+
+  &::before
+    content 'C:\> TYPE'
+    display block
+    font-size 12px
+    color color-green-dark
+    margin-bottom 8px
+
+  table
+    margin 0
+    border none
+
+  td
+    border none
+    padding 0
+
+  .gutter
+    border-right 1px solid color-border-dim
+    padding-right 10px
+    color color-green-dark
+    user-select none
+
+    pre
+      background none
+      border none
+      padding 0
+      margin 0
+
+  .code
+    padding-left 10px
+    color color-green
+
+    pre
+      background none
+      border none
+      padding 0
+      margin 0
+
+  // Token colors - green phosphor style
+  .keyword
+  .function
+    color color-green-bright
+
+  .string
+  .attr
+    color #4dff4d
+
+  .number
+  .literal
+    color #66ff66
+
+  .comment
+    color color-green-dark
+    font-style italic
+
+  .variable
+  .params
+    color color-green
+
+  .tag
+  .name
+  .selector-class
+    color color-green-bright
+
+  .attribute
+  .selector-id
+    color #4dff4d
+
+  .built_in
+  .type
+    color #66ff66
+
+  .operator
+  .punctuation
+    color color-green-dim
+
+  .title
+  .class .title
+    color color-green-bright
+
+// --- Responsive ---
+@media (max-width: breakpoint-tablet)
+  .outer
+    flex-direction column
+
+  #sidebar
+    width 100%
+    order 2
+    margin-top 20px
+
+  .sidebar-inner
+    position static
+
+  #site-title
+    font-size 18px
+
+  .main-nav-link
+    font-size 13px
+    padding 2px 5px
+
+@media (max-width: breakpoint-mobile)
+  body
+    font-size 16px
+
+  #wrap
+    padding 0 10px
+
+  #header-inner
+    flex-wrap wrap
+    padding 6px 10px
+
+  #header-left
+    flex-basis 100%
+
+  #site-title
+    font-size 16px
+
+  #main-nav
+    margin-left 0
+    margin-top 4px
+
+  .article-entry
+    font-size 16px
+
+  .article-meta
+    flex-direction column
+    gap 5px
+
+  .post-nav
+    flex-direction column
+    gap 10px
+
+  #page-nav
+    font-size 13px
+
+// --- Typing Effect Styles ---
+.typing-cursor
+  display inline
+  border-right 2px solid color-green
+  animation blink-cursor 0.8s step-end infinite
+  padding-right 2px
+
+@keyframes blink-cursor
+  0%, 100%
+    border-color color-green
+  50%
+    border-color transparent
+
+// --- Green Phosphor Glow for Interactive Elements ---
+a:focus-visible
+button:focus-visible
+  outline 2px solid color-green
+  outline-offset 2px
+  box-shadow 0 0 10px rgba(51, 255, 0, 0.3)
+
+// --- CRT Screen Vignette ---
+body::before
+  content ''
+  position fixed
+  top 0
+  left 0
+  right 0
+  bottom 0
+  pointer-events none
+  z-index 9997
+  background radial-gradient(
+    ellipse at center,
+    transparent 60%,
+    rgba(0, 0, 0, 0.3) 100%
+  )
+
+// --- Reduced Motion ---
+@media (prefers-reduced-motion: reduce)
+  .cursor-blink
+  .typing-cursor
+    animation none
+
+  *
+    transition-duration 0s !important

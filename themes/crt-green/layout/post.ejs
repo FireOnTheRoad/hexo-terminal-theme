@@ -1,0 +1,13 @@
+<%- partial('_partial/article', {post: page, index: false}) %>
+<div class="post-nav">
+  <% if (page.prev) { %>
+  <a class="post-nav-prev" href="<%- url_for(page.prev.path) %>">
+    <span class="prompt-symbol">&lt;</span> <%= page.prev.title %>
+  </a>
+  <% } %>
+  <% if (page.next) { %>
+  <a class="post-nav-next" href="<%- url_for(page.next.path) %>">
+    <%= page.next.title %> <span class="prompt-symbol">&gt;</span>
+  </a>
+  <% } %>
+</div>

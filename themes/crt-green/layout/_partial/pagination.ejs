@@ -1,0 +1,19 @@
+<nav id="page-nav">
+  <span class="page-nav-prompt">
+    <span class="prompt-symbol">&gt;</span> PAGE
+  </span>
+  <a class="page-nav-item <% if (!page.prev) { %>disabled<% } %>"
+     href="<% if (page.prev) { %><%- url_for(page.prev_link) %><% } else { %>javascript:;<% } %>">
+    &lt;PREV
+  </a>
+  <% for (var i = 1; i <= page.total; i++) { %>
+  <a class="page-nav-item <% if (i === page.current) { %>active<% } %>"
+     href="<%- url_for(i === 1 ? '' : 'page/' + i + '/') %>">
+    [<%= i %>]
+  </a>
+  <% } %>
+  <a class="page-nav-item <% if (!page.next) { %>disabled<% } %>"
+     href="<% if (page.next) { %><%- url_for(page.next_link) %><% } else { %>javascript:;<% } %>">
+    NEXT&gt;
+  </a>
+</nav>

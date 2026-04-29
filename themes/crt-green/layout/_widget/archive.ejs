@@ -1,0 +1,23 @@
+<div class="widget-wrap">
+  <h3 class="widget-title">
+    <span class="prompt-symbol">&gt;</span> <%- __('sidebar.archives') %>
+  </h3>
+  <div class="widget">
+    <ul class="archive-list">
+      <% var years = {}; %>
+      <% site.posts.sort('date', -1).each(function(post) { %>
+      <% var year = post.date.year(); %>
+      <% if (!years[year]) { years[year] = 0; } %>
+      <% years[year]++; %>
+      <% }) %>
+      <% Object.keys(years).sort(function(a, b) { return b - a; }).forEach(function(year) { %>
+      <li>
+        <a href="<%- url_for('/archives/' + year + '/') %>">
+          <span class="dir-icon">[D]</span> <%= year %>/
+        </a>
+        <span class="archive-count">(<%= years[year] %>)</span>
+      </li>
+      <% }) %>
+    </ul>
+  </div>
+</div>

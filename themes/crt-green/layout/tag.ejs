@@ -1,0 +1,5 @@
+<div class="tag-header">
+  <span class="prompt-symbol">&gt;</span> FIND /TAG:<%= page.tag.name %>
+  <span class="archive-count">[<%= page.posts.length %> file(s)]</span>
+</div>
+<%- partial('_partial/archive', {archive: page.posts}) %>
